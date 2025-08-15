@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Parisienne&family=Quicksand:wght@300;500;700&display=swap');
+
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ffe6f0, #ffccd5);
+        font-family: 'Quicksand', sans-serif;
+        overflow: hidden;
+    }
+
+    .container {
+        text-align: center;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Candle */
+    .candle {
+        position: relative;
+        width: 50px;
+        height: 140px;
+        background: linear-gradient(to bottom, #ff9ec4, #ff7ea9);
+        border-radius: 12px;
+        margin: auto;
+        box-shadow: 0 4px 10px rgba(255, 105, 180, 0.4);
+        cursor: pointer;
+        animation: popUp 0.8s ease-out forwards;
+    }
+
+    .flame {
+        position: absolute;
+        top: -28px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 20px;
+        height: 28px;
+        background: radial-gradient(circle, #ffd700 40%, orange 70%, transparent 100%);
+        border-radius: 50%;
+        animation: flicker 0.3s infinite alternate;
+    }
+
+    @keyframes flicker {
+        from { transform: translateX(-50%) scaleY(1); }
+        to { transform: translateX(-50%) scaleY(1.2); }
+    }
+
+    /* Greeting */
+    .greeting {
+        display: none;
+        animation: fadeUp 1.5s ease forwards;
+        position: relative;
+    }
+
+    /* Background flowers */
+    .flower-bg {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: -1;
+        opacity: 0.15;
+        width: 90%;
+        height: auto;
+        animation: slowBloom 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes slowBloom {
+        0% { transform: translate(-50%, -50%) scale(1); }
+        100% { transform: translate(-50%, -50%) scale(1.05); }
+    }
+
+    h1 {
+        font-family: 'Parisienne', cursive;
+        font-size: 4rem;
+        color: #d63384;
+        margin-bottom: 0.4em;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+        color: #6d214f;
+        max-width: 520px;
+        margin: 0 auto;
+        line-height: 1.6;
+    }
+
+    .signature {
+        font-family: 'Parisienne', cursive;
+        font-size: 1.8rem;
+        color: #b82e6f;
+        text-align: left;
+        max-width: 520px;
+        margin: 20px auto 0 auto;
+        padding-left: 10px;
+    }
+
+    /* Confetti */
+    .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        top: -10px;
+        animation: fall 4s linear infinite;
+        opacity: 0.7;
+        z-index: 1;
+    }
+
+    @keyframes fall {
+        to { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+        0% {opacity: 0; transform: translateY(20px);}
+        100% {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes popUp {
+        0% {transform: scale(0);}
+        80% {transform: scale(1.05);}
+        100% {transform: scale(1);}
+    }
+
+    @keyframes fadeOut {
+        from {opacity: 1;}
+        to {opacity: 0;}
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Candle -->
+    <div id="candle" class="candle" title="Click to make a wish">
+        <div id="flame" class="flame"></div>
+    </div>
+
+    <!-- Greeting -->
+    <div id="greeting" class="greeting">
+        <!-- Soft flower image behind text -->
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Watercolor_floral_design.png/800px-Watercolor_floral_design.png" alt="Flower Background" class="flower-bg">
+        
+        <h1>Happy 26th Birthday!</h1>
+        <h2>
+            I hope this year greets you with mornings full of peace,  
+            days that inspire you to chase what truly matters,  
+            and nights that remind you you’re deeply loved.  
+            May your laughter be louder, your worries lighter,  
+            and your dreams finally close enough to touch. 💖
+        </h2>
+        <div class="signature">— From Cleo & Dara</div>
+    </div>
+</div>
+
+<!-- Audio -->
+<audio id="birthday-audio" loop>
+    <source src="music.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+</audio>
+
+<script>
+    const candle = document.getElementById('candle');
+    const flame = document.getElementById('flame');
+    const greeting = document.getElementById('greeting');
+    const audio = document.getElementById('birthday-audio');
+
+    candle.addEventListener('click', () => {
+        flame.style.animation = "fadeOut 0.6s forwards";
+
+        setTimeout(() => {
+            candle.style.display = 'none';
+            greeting.style.display = 'block';
+            audio.play();
+
+            for (let i = 0; i < 60; i++) {
+                let confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + "vw";
+                confetti.style.backgroundColor = `hsl(${Math.random() * 30 + 330}, 70%, 80%)`;
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+                confetti.style.width = confetti.style.height = Math.random() * 8 + 5 + "px";
+                document.body.appendChild(confetti);
+            }
+        }, 600);
+    });
+</script>
+
+</body>
+</html>
